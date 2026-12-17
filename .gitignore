@@ -1,0 +1,46 @@
+# Hexagon SDK / Android NDK CMake build outputs
+android_*/
+hexagon_*/
+UbuntuARM_*/
+build/
+build_*/
+ship/
+
+# QAIC auto-generated FastRPC artifacts
+*_stub.c
+*_skel.c
+
+# Compiled objects & libraries
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.farf
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Model checkpoints, packed weights, vocab & eval caches
+*.pth
+*.pt
+*.safetensors
+*.bin
+*.meta
+*.f32
+*.npy
+models/
+eval_cache/
+dist/
+
+# Logs, temporary dumps & OS/IDE metadata
+*.log
+*.tmp
+*.bak
+.DS_Store
+.vscode/
+.idea/

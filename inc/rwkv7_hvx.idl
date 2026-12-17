@@ -1,0 +1,81 @@
+// SPDX-License-Identifier: MIT
+// FastRPC interface for RWKV-7 Hexagon v66 HVX 128B CDSP engine.
+
+#include "AEEStdDef.idl"
+#include "remote.idl"
+
+interface rwkv7_hvx : remote_handle64 {
+    AEEResult init(in long max_threads);
+    AEEResult deinit();
+
+    AEEResult gemv_i8(in sequence<octet> w_packed,
+                      in sequence<octet> x_q,
+                      rout sequence<long> y_acc,
+                      in long M,
+                      in long K,
+                      in long num_threads,
+                      in long iters,
+                      rout long long dsp_us);
+
+    AEEResult bind_w4(in sequence<octet> w4_buf,
+                      in long M,
+                      in long K,
+                      rout unsigned long dsp_va);
+    AEEResult unbind_w4();
+
+    AEEResult gemv_w4_resident(in sequence<octet> x_q,
+                               rout sequence<long> y_acc,
+                               in long num_threads,
+                               in long iters,
+                               rout long long dsp_us);
+
+    AEEResult gemv_w4(in sequence<octet> w4_buf,
+                      in sequence<octet> x_q,
+                      rout sequence<long> y_acc,
+                      in long M,
+                      in long K,
+                      in long num_threads,
+                      in long iters,
+                      rout long long dsp_us);
+
+    AEEResult bench_split4(in sequence<octet> b0,
+                           in sequence<octet> b1,
+                           in sequence<octet> b2,
+                           in sequence<octet> b3,
+                           in long num_threads,
+                           in long iters,
+                           rout long long dsp_us);
+
+    AEEResult bench_w4_split4(in sequence<octet> b0,
+                              in sequence<octet> b1,
+                              in sequence<octet> b2,
+                              in sequence<octet> b3,
+                              in sequence<octet> x_q,
+                              rout sequence<long> y_out,
+                              in long M_slice,
+                              in long K,
+                              in long slices_per_buf,
+                              in long mode,
+                              in long iters,
+                              rout long long dsp_us);
+
+    AEEResult run_steps(in sequence<octet> meta_buf,
+                        in sequence<octet> w0,
+                        in sequence<octet> w1,
+                        in sequence<octet> w2,
+                        in sequence<octet> w3,
+                        inrout sequence<octet> state_buf,
+                        in sequence<long> prompt_tokens,
+                        rout sequence<long> out_tokens,
+                        rout sequence<float> out_diag,
+                        in long max_new_tokens,
+                        in long num_threads,
+                        in float temperature,
+                        in float top_p,
+                        in float rep_penalty,
+                        in long rng_seed,
+                        in long stop_token,
+                        rout long long prefill_us,
+                        rout long long decode_us,
+                        rout long generated_count);
+};
